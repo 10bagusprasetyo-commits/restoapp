@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Resto App</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: jika mau override konfigurasi Tailwind via CDN -->
+  <script>
+    // Contoh konfigurasi CDN (hanya berlaku saat pakai CDN)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0ea5a4', // teal-ish
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- CSS custom -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-100 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-3xl font-extrabold text-center">Mini Resto App</h1>
+      <p class="text-center text-sm text-gray-600 mt-1"></p>
+    </header>
+
+    <main class="grid gap-6 md:grid-cols-3">
+      <!-- Form tambah menu (kolom kiri pada md) -->
+      <section class="md:col-span-1 bg-white p-4 rounded-lg shadow">
+        <h2 class="text-lg font-semibold mb-3">Tambah Menu</h2>
+        <form id="formMenu" class="space-y-3">
+          <input type="text" id="nama" placeholder="Nama Makanan" class="input" required />
+          <input type="number" id="harga" placeholder="Harga (Rp)" class="input" required />
+          <textarea id="deskripsi" placeholder="Deskripsi (opsional)" class="input h-24"></textarea>
+          <input type="text" id="foto" placeholder="URL Foto (opsional)" class="input" />
+          <button type="submit" class="w-full btn-primary">Tambah Menu</button>
+        </form>
+      </section>
+
+      <!-- Daftar menu (kolom tengah + kanan gabung responsive) -->
+      <section class="md:col-span-2 space-y-6">
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h2 class="text-lg font-semibold mb-3">Daftar Menu</h2>
+          <div id="menuList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- kartu menu akan di-render di sini -->
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h2 class="text-lg font-semibold mb-3"> Daftar Pesanan</h2>
+          <ul id="orderList" class="divide-y divide-gray-100"></ul>
+          <div class="mt-4 flex justify-between items-center">
+            <p id="totalHarga" class="font-bold"></p>
+            <button id="checkoutBtn" class="btn-outline">Checkout</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-6 text-center text-xs text-gray-500">
+      Struktur proyek: mini-resto/ ─ index.html, app.js, css/style.css, tailwind.config.js
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* file: css/style.css */
+/* sedikit override / util tambahan */
+:root{
+  --card-radius: 12px;
+}
+
+/* reusable input style */
+.input{
+  width:100%;
+  padding:0.6rem;
+  border-radius:8px;
+  border:1px solid #e5e7eb; /* gray-200 */
+  outline:none;
+  font-size:0.95rem;
+  background-color: #fff;
+  transition:box-shadow .12s ease, border-color .12s ease;
+}
+.input:focus{
+  box-shadow:0 0 0 4px rgba(14,165,164,0.08);
+  border-color: rgb(14,165,164);
+}
+
+/* tombol utama */
+.btn-primary{
+  display:inline-block;
+  background-color:var(--tw-prose-links, #0ea5a4);
+  color:white;
+  padding:0.6rem 0.8rem;
+  border-radius:8px;
+  width:100%;
+  font-weight:600;
+}
+.btn-primary:hover{
+  filter:brightness(.95);
+}
+
+/* tombol outline */
+.btn-outline{
+  padding:0.45rem 0.75rem;
+  border-radius:8px;
+  border:1px solid #cbd5e1; /* gray-300 */
+  background:white;
+  font-weight:600;
+}
+
+/* kartu menu foto */
+.menu-card img{
+  border-top-left-radius: var(--card-radius);
+  border-top-right-radius: var(--card-radius);
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+/* responsive tweaks */
+@media (min-width: 1024px){
+  .menu-card img{ height:140px; }
+}
